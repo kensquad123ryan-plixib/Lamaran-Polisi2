@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD Registration - PatrickLua</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background-color: #0d1117; color: #c9d1d9; padding: 20px; line-height: 1.4; }
+        .container { max-width: 800px; margin: auto; background: #161b22; padding: 25px; border: 1px solid #30363d; border-radius: 8px; }
+        h1, h2 { color: #58a6ff; text-align: center; text-transform: uppercase; }
+        h3 { background: #21262d; padding: 8px; border-left: 4px solid #58a6ff; font-size: 16px; margin-top: 25px; }
+        label { display: block; margin-top: 12px; font-size: 14px; color: #8b949e; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 4px; box-sizing: border-box; }
+        textarea { height: 80px; }
+        .btn { width: 100%; padding: 18px; background: #238636; color: white; border: none; border-radius: 6px; cursor: pointer; margin-top: 30px; font-weight: bold; font-size: 16px; }
+        .btn:hover { background: #2ea043; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇺🇸 LSPD 🇺🇸</h1>
+    <p style="text-align:center; font-weight:bold;">LOS SANTOS POLICE DEPARTMENT</p>
+    
+    <form id="lspdForm">
+        <h3>I. DATA DIRI OOC</h3>
+        <label>Nama OOC:</label><input type="text" id="ooc_nama" required>
+        <label>Usia OOC:</label><input type="number" id="ooc_usia" required>
+        <label>Lama Pengalaman RP:</label><input type="text" id="ooc_exp" required>
+        <label>Riwayat Fraksi:</label><textarea id="ooc_fraksi" required></textarea>
+        <label>Riwayat Sanksi/Banned:</label><textarea id="ooc_sanksi" required></textarea>
+        <label>Zona Waktu & Jam Online:</label><input type="text" id="ooc_jam" required>
+        <label>Level Akun:</label><input type="number" id="ooc_level" required>
+
+        <h3>II. DATA DIRI IC</h3>
+        <label>Nama Lengkap IC:</label><input type="text" id="ic_nama" required>
+        <label>Tempat, Tanggal Lahir:</label><input type="text" id="ic_ttl" required>
+        <label>Alamat Tinggal:</label><textarea id="ic_alamat" required></textarea>
+        <label>Pekerjaan Sebelumnya:</label><input type="text" id="ic_kerja" required>
+        <label>Keluarga di LSPD:</label><input type="text" id="ic_kerabat" required>
+
+        <h3>III. KONSEP & ATURAN</h3>
+        <label>Definisi Visi, Misi, Tanggung Jawab:</label><textarea id="rules_def" required></textarea>
+        <label>5 Pelanggaran Rules & Contoh:</label><textarea id="rules_break" required></textarea>
+        <label>5 Sifat Dasar Personel LSPD:</label><textarea id="rules_behavior" required></textarea>
+
+        <h3>IV & V. VISI, MISI & ANALISA DIRI</h3>
+        <label>Alasan Strategis:</label><textarea id="ana_alasan" required></textarea>
+        <label>Visi & Misi Konkret:</label><textarea id="ana_visi" required></textarea>
+        <label>Keunggulan & Kekurangan:</label><textarea id="ana_skill" required></textarea>
+        <label>Nilai Tambah:</label><textarea id="ana_benefit" required></textarea>
+        <label>Sanggup Taat SOP?</label>
+        <select id="ana_sop"><option>SIAP DAN SANGGUP</option><option>TIDAK SIAP</option></select>
+
+        <h3>VI. LOGIKA & DARURAT</h3>
+        <label>Urutan Prioritas Tindakan Darurat:</label><textarea id="logic_darurat" required></textarea>
+
+        <h3>LAMPIRAN</h3>
+        <label>Link SS /stats & /lic:</label><input type="text" id="lampiran" placeholder="Link Imgur/Postimg" required>
+
+        <button type="button" class="btn" onclick="kirimForum()">KIRIM FORUM KE WHATSAPP</button>
+    </form>
+</div>
+
+<script>
+function kirimForum() {
+    const n = "6288989918075"; //
+    const get = (id) => document.getElementById(id).value;
+
+    let pesan = "*🇺🇸 FORMULIR PENDAFTARAN LSPD 🇺🇸*%0A%0A";
+    pesan += "*I. DATA DIRI OOC*%0A- Nama: " + get('ooc_nama') + "%0A- Usia: " + get('ooc_usia') + "%0A- Exp: " + get('ooc_exp') + "%0A- Sanksi: " + get('ooc_sanksi') + "%0A- Level: " + get('ooc_level') + "%0A%0A";
+    pesan += "*II. DATA DIRI IC*%0A- Nama: " + get('ic_nama') + "%0A- TTL: " + get('ic_ttl') + "%0A- Pekerjaan: " + get('ic_kerja') + "%0A%0A";
+    pesan += "*III. ATURAN*%0A- Def: " + get('rules_def') + "%0A- Rules: " + get('rules_break') + "%0A%0A";
+    pesan += "*IV & V. ANALISA*%0A- Alasan: " + get('ana_alasan') + "%0A- Visi: " + get('ana_visi') + "%0A- Benefit: " + get('ana_benefit') + "%0A- SOP: " + get('ana_sop') + "%0A%0A";
+    pesan += "*VI. LOGIKA*%0A- Darurat: " + get('logic_darurat') + "%0A%0A";
+    pesan += "*LAMPIRAN:* " + get('lampiran');
+
+    window.open(`https://api.whatsapp.com/send?phone=${n}&text=${pesan}`, '_blank');
+}
+</script>
+
+</body>
+</html>
